@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CaféSync: alerta temprana de roya amarilla para pequeños productores de café del Perú. Diagnóstico por foto, alertas por temperatura y humedad y monitoreo de parcelas.">
+  <meta name="description" content="CaféSync: alerta temprana de roya amarilla para pequeños productores de café del Perú. Diagnóstico por foto, alertas por temperatura y humedad y monitoreo de parcelas para técnicos y cooperativas.">
   <meta name="theme-color" content="#2E7D32">
   <title>CaféSync · Alerta temprana de plagas para el café</title>
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
@@ -29,9 +29,9 @@
         <ul class="nav-list" id="menu-principal">
           <li><a href="#problema">El problema</a></li>
           <li><a href="#como-funciona">Cómo funciona</a></li>
-          <li><a href="#demo" data-goto-tab="tab-agricultor">Agricultor</a></li>
-          <li><a href="#demo" data-goto-tab="tab-tecnico">Técnico</a></li>
-          <li><a href="#demo" data-goto-tab="tab-cooperativa">Cooperativa</a></li>
+          <li><a href="#demo" data-ir="agricultor">Agricultor</a></li>
+          <li><a href="#demo" data-ir="tecnico">Técnico</a></li>
+          <li><a href="#demo" data-ir="cooperativa">Cooperativa</a></li>
           <li><a class="btn btn-primary btn-sm" href="#contacto">Solicitar piloto</a></li>
         </ul>
       </nav>
@@ -47,8 +47,8 @@
           <h1 id="hero-titulo">Detecta la roya amarilla antes de que se extienda en tu parcela</h1>
           <p class="lead">CaféSync combina sensores de temperatura y humedad con el diagnóstico por foto desde el celular, para que productores, técnicos y cooperativas actúen a tiempo.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#demo" data-goto-tab="tab-agricultor">Probar el diagnóstico por foto</a>
-            <a class="btn btn-secondary" href="#demo" data-goto-tab="tab-cooperativa">Ver panel de cooperativa</a>
+            <a class="btn btn-primary" href="#demo" data-ir="agricultor" data-pantalla="diagnostico">Probar el diagnóstico por foto</a>
+            <a class="btn btn-secondary" href="#demo" data-ir="cooperativa">Ver panel de cooperativa</a>
           </div>
           <p class="hint">Demostración funcional con datos de ejemplo. Lo que registres se guarda solo en este navegador.</p>
         </div>
@@ -62,7 +62,13 @@
     <section class="section section-alt" id="problema" aria-labelledby="problema-titulo">
       <div class="container">
         <h2 id="problema-titulo">Un problema que hoy se detecta tarde</h2>
-        <p class="section-intro">En la investigación con productores, técnicos y cooperativas encontramos que la vigilancia depende de recorrer la parcela a pie y de la experiencia de cada persona. Cuando la roya se ve, normalmente ya se extendió.</p>
+        <p class="section-intro">La vigilancia depende de recorrer la parcela a pie y de la experiencia de cada persona. Cuando la roya se ve, normalmente ya se extendió.</p>
+        <ul class="stats" role="list">
+          <li class="stat"><span class="stat-num">223 000</span><span class="stat-txt">familias peruanas viven de la producción de café, en 427 000 hectáreas.</span></li>
+          <li class="stat"><span class="stat-num">55 000 ha</span><span class="stat-txt">de cafetales quedaron devastadas por la roya en 2013, con pérdidas estimadas en US$ 330 millones.</span></li>
+          <li class="stat"><span class="stat-num">50 %</span><span class="stat-txt">de incidencia alcanzó la roya en las áreas afectadas durante 2013.</span></li>
+        </ul>
+        <p class="small muted">Fuentes: Andina (2023), con datos del Midagri; Córdova (2013), con datos de la Junta Nacional del Café; Agraria.pe (2016), con datos del Minagri.</p>
         <ul class="card-grid three" role="list">
           <li class="card">
             <img class="card-icon" src="assets/img/icon-agricultor.svg" alt="" width="48" height="48">
@@ -101,7 +107,7 @@
           <li class="step">
             <span class="step-num" aria-hidden="true">3</span>
             <h3>Técnicos y cooperativa ven el mismo dato</h3>
-            <p>Las parcelas se ordenan por riesgo para priorizar visitas y coordinar el apoyo técnico.</p>
+            <p>Las parcelas se ordenan por riesgo para priorizar visitas, comparar zonas y coordinar el apoyo técnico.</p>
           </li>
         </ol>
       </div>
@@ -113,216 +119,475 @@
         <div class="demo-head">
           <div>
             <h2 id="demo-titulo">Pruébalo según tu rol</h2>
-            <p class="section-intro">Elige un perfil. Las tres vistas comparten la misma información: lo que registra el técnico se refleja en el panel de la cooperativa.</p>
+            <p class="section-intro">Elige un perfil. Las tres vistas comparten la misma información: lo que registra la productora o el técnico se refleja en el panel de la cooperativa.</p>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Restablecer datos de ejemplo</button>
+          <div class="demo-tools">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Restablecer datos de ejemplo</button>
+          </div>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Perfiles de usuario">
+        <div class="tabs" role="tablist" aria-label="Perfiles de usuario" id="tabs-rol">
           <button type="button" role="tab" id="tab-agricultor" aria-controls="panel-agricultor" aria-selected="true">Agricultor</button>
           <button type="button" role="tab" id="tab-tecnico" aria-controls="panel-tecnico" aria-selected="false" tabindex="-1">Técnico de campo</button>
           <button type="button" role="tab" id="tab-cooperativa" aria-controls="panel-cooperativa" aria-selected="false" tabindex="-1">Cooperativa</button>
         </div>
 
-        <!-- PANEL AGRICULTOR -->
+        <!-- ================= PANEL AGRICULTOR (MA-01 a MA-11) ================= -->
         <div class="tab-panel" role="tabpanel" id="panel-agricultor" aria-labelledby="tab-agricultor" tabindex="0">
-          <p class="panel-user">Vista de <strong>Rosa Cárdenas</strong>, productora de San Ignacio (Cajamarca).</p>
-
-          <div class="panel-grid">
-            <!-- Diagnóstico -->
-            <section class="block" id="diagnostico" aria-labelledby="diag-titulo">
-              <h3 id="diag-titulo">Diagnóstico por foto</h3>
-              <p class="muted">Toma una foto de la hoja por el envés, con buena luz y de cerca.</p>
-              <div class="upload">
-                <label class="btn btn-primary" for="foto-input">
-                  <img src="assets/img/icon-camara.svg" alt="" width="20" height="20"> Tomar o elegir foto
-                </label>
-                <input class="visually-hidden-input" type="file" id="foto-input" accept="image/*" capture="environment" aria-describedby="foto-ayuda">
-                <p id="foto-ayuda" class="muted small">En el celular se abre la cámara; en la computadora puedes elegir una imagen de tu galería.</p>
-              </div>
-              <fieldset class="samples">
-                <legend>¿No tienes una foto a la mano? Usa una de ejemplo:</legend>
-                <div class="chip-row">
-                  <button type="button" class="chip" data-sample="roya">Hoja con manchas naranjas</button>
-                  <button type="button" class="chip" data-sample="inicial">Hoja con pocas manchas</button>
-                  <button type="button" class="chip" data-sample="sana">Hoja sana</button>
-                  <button type="button" class="chip" data-sample="marron">Hoja con manchas marrones</button>
-                  <button type="button" class="chip" data-sample="oscura">Foto oscura</button>
-                  <button type="button" class="chip" data-sample="borrosa">Foto borrosa</button>
-                  <button type="button" class="chip" data-sample="nohoja">Foto sin hoja</button>
-                </div>
-              </fieldset>
-              <div class="preview" id="preview" hidden>
-                <figure>
-                  <img id="preview-img" alt="Vista previa de la foto seleccionada" src="data:,">
-                  <figcaption class="small muted">Vista previa. Revisa que la hoja se vea clara antes de analizar.</figcaption>
-                </figure>
-                <div class="preview-actions">
-                  <button type="button" class="btn btn-primary" id="btn-analizar">Analizar</button>
-                  <button type="button" class="btn btn-secondary" id="btn-cambiar-foto">Cambiar foto</button>
-                </div>
-              </div>
-              <div id="diag-status" class="status" role="status" aria-live="polite"></div>
-              <div id="diag-resultado" class="result" hidden tabindex="-1"></div>
-            </section>
-
-            <!-- Notificaciones y sensores -->
-            <section class="block" id="sensores" aria-labelledby="sens-titulo">
-              <h3 id="sens-titulo">Sensores y avisos</h3>
-              <p class="muted">Simula una nueva lectura de los sensores de una parcela para ver cómo se generan los avisos.</p>
-              <form id="form-lectura" class="form" novalidate>
-                <div class="field">
-                  <label for="lectura-parcela">Parcela</label>
-                  <select id="lectura-parcela" name="parcela"></select>
-                </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="lectura-temp">Temperatura (°C)</label>
-                    <input type="number" id="lectura-temp" name="temp" min="0" max="45" step="0.1" value="22" inputmode="decimal" aria-describedby="umbral-ayuda">
-                  </div>
-                  <div class="field">
-                    <label for="lectura-hum">Humedad relativa (%)</label>
-                    <input type="number" id="lectura-hum" name="hum" min="0" max="100" step="1" value="93" inputmode="numeric" aria-describedby="umbral-ayuda">
-                  </div>
-                </div>
-                <p class="small muted" id="umbral-ayuda">Umbral de riesgo para roya: humedad de 90 % o más con temperatura entre 18 y 28 °C (riesgo alto); humedad de 80 % o más (riesgo medio).</p>
-                <div class="field-error" id="lectura-error" role="alert"></div>
-                <button type="submit" class="btn btn-primary">Enviar lectura</button>
-              </form>
-              <h4 class="subhead">Notificaciones <span class="badge-count" id="notif-count" aria-label="0 notificaciones">0</span></h4>
-              <ul class="notif-list" id="notif-agricultor" aria-live="polite"></ul>
-            </section>
+          <p class="panel-user">Vista de <strong>Rosa Cárdenas Huamán</strong> · finca familiar en San Ignacio, Cajamarca (pantallas móviles MA-01 a MA-11).</p>
+          <div class="subnav" role="tablist" aria-label="Secciones del agricultor" id="nav-agricultor">
+            <button type="button" role="tab" id="t-a-inicio" aria-controls="a-inicio" aria-selected="true">Inicio</button>
+            <button type="button" role="tab" id="t-a-diagnostico" aria-controls="a-diagnostico" aria-selected="false" tabindex="-1">Diagnóstico</button>
+            <button type="button" role="tab" id="t-a-parcelas" aria-controls="a-parcelas" aria-selected="false" tabindex="-1">Parcelas</button>
+            <button type="button" role="tab" id="t-a-alertas" aria-controls="a-alertas" aria-selected="false" tabindex="-1">Alertas <span class="badge-count" id="a-count">0</span></button>
+            <button type="button" role="tab" id="t-a-registrar" aria-controls="a-registrar" aria-selected="false" tabindex="-1">Registrar</button>
+            <button type="button" role="tab" id="t-a-monitoreo" aria-controls="a-monitoreo" aria-selected="false" tabindex="-1">Monitoreo</button>
+            <button type="button" role="tab" id="t-a-historial" aria-controls="a-historial" aria-selected="false" tabindex="-1">Historial</button>
           </div>
 
-          <section class="block" aria-labelledby="mis-parcelas-titulo">
-            <h3 id="mis-parcelas-titulo">Mis parcelas</h3>
-            <p class="muted">Toca una parcela para ver su estado, clima, alertas e historial.</p>
-            <ul class="parcel-grid" id="parcelas-agricultor" role="list"></ul>
+          <!-- MA-01 Inicio -->
+          <section class="screen" role="tabpanel" id="a-inicio" aria-labelledby="t-a-inicio" tabindex="-1">
+            <div id="a-inicio-cuerpo"></div>
+          </section>
+
+          <!-- MA-04 / MA-05 / MA-06 Diagnóstico -->
+          <section class="screen" role="tabpanel" id="a-diagnostico" aria-labelledby="t-a-diagnostico" tabindex="-1" hidden>
+            <div class="panel-grid">
+              <div class="block" data-hu="HU-001">
+                <h3>Analizar planta <span class="muted small">· Paso 1 de 2</span></h3>
+                <p class="muted">Acerca la cámara a la hoja. Busca buena luz y que se vea el envés.</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="diag-parcela">Parcela</label>
+                    <select id="diag-parcela"></select>
+                  </div>
+                  <div class="field">
+                    <label for="diag-zona">Zona de la parcela</label>
+                    <select id="diag-zona"><option value="Zona A">Zona A</option><option value="Zona B" selected>Zona B</option><option value="Zona C">Zona C</option></select>
+                  </div>
+                </div>
+                <div class="upload">
+                  <label class="btn btn-primary" for="foto-input">
+                    <img src="assets/img/icon-camara.svg" alt="" width="20" height="20"> Tomar foto o elegir de la galería
+                  </label>
+                  <input class="visually-hidden-input" type="file" id="foto-input" accept="image/*" capture="environment" aria-describedby="foto-ayuda">
+                  <p id="foto-ayuda" class="muted small">En el celular se abre la cámara; en la computadora puedes elegir una imagen de tu galería.</p>
+                </div>
+                <fieldset class="samples">
+                  <legend>¿No tienes una foto a la mano? Usa una de ejemplo:</legend>
+                  <div class="chip-row">
+                    <button type="button" class="chip" data-sample="roya">Hoja con manchas naranjas</button>
+                    <button type="button" class="chip" data-sample="inicial">Hoja con pocas manchas</button>
+                    <button type="button" class="chip" data-sample="sana">Hoja sana</button>
+                    <button type="button" class="chip" data-sample="marron">Hoja con manchas marrones</button>
+                    <button type="button" class="chip" data-sample="oscura">Foto oscura</button>
+                    <button type="button" class="chip" data-sample="borrosa">Foto borrosa</button>
+                    <button type="button" class="chip" data-sample="nohoja">Foto sin hoja</button>
+                  </div>
+                </fieldset>
+                <div class="preview" id="preview" hidden>
+                  <figure>
+                    <img id="preview-img" alt="Vista previa de la foto seleccionada" src="data:,">
+                    <figcaption class="small muted">Vista previa. Revisa que la hoja se vea clara antes de analizar.</figcaption>
+                  </figure>
+                  <div class="preview-actions">
+                    <button type="button" class="btn btn-primary" id="btn-analizar">Analizar</button>
+                    <button type="button" class="btn btn-secondary" id="btn-cambiar-foto">Tomar otra</button>
+                  </div>
+                </div>
+                <div id="diag-status" class="status" role="status" aria-live="polite"></div>
+              </div>
+              <div class="block" data-hu="HU-001 · HU-002 · HU-004 · HU-011 · HU-016">
+                <h3>Resultado <span class="muted small">· Paso 2 de 2</span></h3>
+                <p class="muted" id="diag-vacio">El resultado aparecerá aquí después de analizar una foto.</p>
+                <div id="diag-resultado" class="result" hidden tabindex="-1"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MA-02 Mis parcelas -->
+          <section class="screen" role="tabpanel" id="a-parcelas" aria-labelledby="t-a-parcelas" tabindex="-1" hidden>
+            <div class="block" data-hu="HU-006">
+              <div class="block-head">
+                <h3>Mis parcelas <span class="muted small" id="a-parcelas-count"></span></h3>
+                <div class="chip-row" role="group" aria-label="Filtrar mis parcelas">
+                  <button type="button" class="chip" data-a-filtro="todas" aria-pressed="true">Todas</button>
+                  <button type="button" class="chip" data-a-filtro="riesgo" aria-pressed="false">Con riesgo</button>
+                  <button type="button" class="chip" data-a-filtro="sin" aria-pressed="false">Sin riesgo</button>
+                </div>
+              </div>
+              <p class="muted">Toca una parcela para ver su estado, clima, ubicación de las alertas e historial.</p>
+              <div class="split">
+                <ul class="parcel-grid" id="parcelas-agricultor" role="list"></ul>
+                <div id="a-mapa"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MA-07 Alertas -->
+          <section class="screen" role="tabpanel" id="a-alertas" aria-labelledby="t-a-alertas" tabindex="-1" hidden>
+            <div class="panel-grid">
+              <div class="block" data-hu="HU-003 · HU-015">
+                <div class="block-head">
+                  <h3>Alertas <span class="muted small" id="a-alertas-resumen"></span></h3>
+                  <div class="chip-row" role="group" aria-label="Filtrar alertas">
+                    <button type="button" class="chip" data-a-alertas="activas" aria-pressed="true">Activas</button>
+                    <button type="button" class="chip" data-a-alertas="revisadas" aria-pressed="false">Revisadas</button>
+                    <button type="button" class="chip" data-a-alertas="todas" aria-pressed="false">Todas</button>
+                  </div>
+                </div>
+                <ul class="alert-cards" id="a-alertas-lista" role="list"></ul>
+                <h4 class="subhead">Notificaciones recibidas</h4>
+                <ul class="notif-list" id="notif-agricultor" aria-live="polite"></ul>
+              </div>
+              <div class="block" data-hu="HU-003 · HU-015">
+                <h3>Avisos por notificación</h3>
+                <p class="muted">Recibes un aviso en el celular cuando la temperatura y la humedad superan el umbral de riesgo, o cuando cambian de forma brusca. Simula una nueva lectura de los sensores:</p>
+                <form id="form-lectura" class="form" novalidate>
+                  <div class="field">
+                    <label for="lectura-parcela">Parcela</label>
+                    <select id="lectura-parcela"></select>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="lectura-temp">Temperatura (°C)</label>
+                      <input type="number" id="lectura-temp" min="0" max="45" step="0.1" value="22" inputmode="decimal" aria-describedby="umbral-ayuda">
+                    </div>
+                    <div class="field">
+                      <label for="lectura-hum">Humedad relativa (%)</label>
+                      <input type="number" id="lectura-hum" min="0" max="100" step="1" value="93" inputmode="numeric" aria-describedby="umbral-ayuda">
+                    </div>
+                  </div>
+                  <p class="small muted" id="umbral-ayuda">Umbral de riesgo para roya: humedad de 90 % o más con temperatura entre 18 y 28 °C (riesgo alto); humedad de 85 % o más (riesgo medio). Un cambio de 15 puntos de humedad o 4 °C respecto a la lectura anterior se notifica como cambio importante.</p>
+                  <p class="field-error" id="lectura-error" role="alert"></p>
+                  <button type="submit" class="btn btn-primary">Enviar lectura</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- MA-09 Registrar observación o acción -->
+          <section class="screen" role="tabpanel" id="a-registrar" aria-labelledby="t-a-registrar" tabindex="-1" hidden>
+            <div class="block narrow" data-hu="HU-008 · HU-012">
+              <h3>Registrar</h3>
+              <form id="form-registrar" class="form" novalidate>
+                <fieldset class="field">
+                  <legend>¿Qué quieres registrar?</legend>
+                  <div class="segmented" role="radiogroup">
+                    <label><input type="radio" name="reg-tipo" value="observacion" checked> Observación</label>
+                    <label><input type="radio" name="reg-tipo" value="accion"> Acción realizada</label>
+                  </div>
+                </fieldset>
+                <div class="field">
+                  <label for="reg-alerta">Alerta relacionada *</label>
+                  <select id="reg-alerta"></select>
+                </div>
+                <div class="field" id="reg-accion-campo" hidden>
+                  <label for="reg-accion">Acción realizada *</label>
+                  <select id="reg-accion">
+                    <option value="">Elige una opción</option><option>Retiré hojas dañadas</option><option>Poda sanitaria</option><option>Aplicación de fungicida indicado por el técnico</option><option>Consulta al técnico</option><option>Otra</option>
+                  </select>
+                </div>
+                <div class="field" id="reg-fecha-campo" hidden>
+                  <label for="reg-fecha">Fecha de la acción *</label>
+                  <input type="date" id="reg-fecha">
+                </div>
+                <div class="field">
+                  <label for="reg-texto" id="reg-texto-label">Observación *</label>
+                  <textarea id="reg-texto" rows="3" maxlength="300" placeholder="Ej.: Zona A, 12 plantas revisadas."></textarea>
+                </div>
+                <div class="field">
+                  <label for="reg-foto">Foto (opcional)</label>
+                  <input type="file" id="reg-foto" accept="image/*">
+                </div>
+                <p class="field-error" id="reg-error" role="alert"></p>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <div class="status" id="reg-ok" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- MA-10 Monitoreo ambiental -->
+          <section class="screen" role="tabpanel" id="a-monitoreo" aria-labelledby="t-a-monitoreo" tabindex="-1" hidden>
+            <div class="block" data-hu="HU-014">
+              <div class="block-head">
+                <h3>Monitoreo · condiciones ambientales</h3>
+                <div class="chip-row" role="group" aria-label="Elegir lote" id="a-lotes"></div>
+              </div>
+              <div id="a-monitoreo-cuerpo"></div>
+            </div>
+          </section>
+
+          <!-- MA-11 Historial -->
+          <section class="screen" role="tabpanel" id="a-historial" aria-labelledby="t-a-historial" tabindex="-1" hidden>
+            <div class="block" data-hu="HU-007">
+              <div class="block-head">
+                <h3>Historial</h3>
+                <div class="field inline">
+                  <label for="a-hist-parcela">Parcela</label>
+                  <select id="a-hist-parcela"></select>
+                </div>
+              </div>
+              <div class="chip-row" role="group" aria-label="Filtrar historial">
+                <button type="button" class="chip" data-a-hist="todo" aria-pressed="true">Todo</button>
+                <button type="button" class="chip" data-a-hist="problemas" aria-pressed="false">Problemas</button>
+                <button type="button" class="chip" data-a-hist="diagnostico" aria-pressed="false">Diagnósticos</button>
+                <button type="button" class="chip" data-a-hist="alerta" aria-pressed="false">Alertas</button>
+                <button type="button" class="chip" data-a-hist="accion" aria-pressed="false">Acciones</button>
+              </div>
+              <div id="a-historial-cuerpo"></div>
+            </div>
           </section>
         </div>
 
-        <!-- PANEL TECNICO -->
+        <!-- ================= PANEL TÉCNICO (MT-01 a MT-05) ================= -->
         <div class="tab-panel" role="tabpanel" id="panel-tecnico" aria-labelledby="tab-tecnico" tabindex="0" hidden>
-          <p class="panel-user">Vista de <strong>Ing. Carla Mendoza</strong>, técnica de campo de la cooperativa.</p>
+          <p class="panel-user">Vista de <strong>Nicolás Tacayama</strong>, técnico de campo de la Cooperativa Valle Verde (pantallas móviles MT-01 a MT-05).</p>
+          <div class="subnav" role="tablist" aria-label="Secciones del técnico" id="nav-tecnico">
+            <button type="button" role="tab" id="t-t-parcelas" aria-controls="t-parcelas" aria-selected="true">Mis parcelas</button>
+            <button type="button" role="tab" id="t-t-mapa" aria-controls="t-mapa" aria-selected="false" tabindex="-1">Mapa</button>
+            <button type="button" role="tab" id="t-t-comparar" aria-controls="t-comparar" aria-selected="false" tabindex="-1">Comparar</button>
+          </div>
 
-          <section class="block" aria-labelledby="visitas-titulo">
-            <h3 id="visitas-titulo">Visitas pendientes</h3>
-            <div id="visitas-pendientes"></div>
-          </section>
-
-          <section class="block" aria-labelledby="sup-titulo">
-            <div class="block-head">
-              <h3 id="sup-titulo">Mis parcelas</h3>
-              <div class="field inline">
-                <label for="orden-tecnico">Ordenar</label>
-                <select id="orden-tecnico">
-                  <option value="nombre">Por nombre</option>
-                  <option value="riesgo">Por riesgo</option>
-                  <option value="actualizacion">Por última actualización</option>
-                </select>
-              </div>
+          <section class="screen" role="tabpanel" id="t-parcelas" aria-labelledby="t-t-parcelas" tabindex="-1">
+            <div class="block" data-hu="HU-027">
+              <h3>Requieren visita hoy</h3>
+              <div id="visitas-pendientes"></div>
             </div>
-            <form class="search" id="buscar-tecnico" role="search" aria-label="Buscar productor o parcela">
-              <label for="buscar-tecnico-input" class="sr-only">Buscar productor o parcela</label>
-              <input type="search" id="buscar-tecnico-input" placeholder="Buscar productor o parcela" autocomplete="off">
-              <button type="submit" class="btn btn-secondary">Buscar</button>
-            </form>
-            <div id="buscar-tecnico-msg" class="status" role="status" aria-live="polite"></div>
-            <div class="table-wrap">
-              <table class="data-table" id="tabla-tecnico">
-                <caption class="sr-only">Parcelas supervisadas</caption>
-                <thead>
-                  <tr><th scope="col">Parcela</th><th scope="col">Productor</th><th scope="col">Estado</th><th scope="col">Riesgo</th><th scope="col">Última actualización</th><th scope="col"><span class="sr-only">Acciones</span></th></tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <p id="tecnico-vacio" class="empty" hidden>Aún no tienes parcelas asignadas.</p>
-          </section>
-        </div>
-
-        <!-- PANEL COOPERATIVA -->
-        <div class="tab-panel" role="tabpanel" id="panel-cooperativa" aria-labelledby="tab-cooperativa" tabindex="0" hidden>
-          <p class="panel-user">Vista de <strong>Cooperativa Agraria Valle Alto</strong> · área de acopio y calidad.</p>
-
-          <ul class="kpis" id="kpis" role="list"></ul>
-
-          <section class="block notice-block" aria-labelledby="alto-titulo">
-            <h3 id="alto-titulo">Avisos de riesgo alto</h3>
-            <ul class="notif-list" id="notif-cooperativa" aria-live="polite"></ul>
-          </section>
-
-          <section class="block" aria-labelledby="afiliadas-titulo">
-            <div class="block-head">
-              <h3 id="afiliadas-titulo">Parcelas de productores afiliados</h3>
-              <div class="chip-row" role="group" aria-label="Filtrar parcelas por riesgo">
-                <button type="button" class="chip" data-filtro-riesgo="todos" aria-pressed="true">Todas</button>
-                <button type="button" class="chip" data-filtro-riesgo="alto" aria-pressed="false">Riesgo alto</button>
-                <button type="button" class="chip" data-filtro-riesgo="medio" aria-pressed="false">Riesgo medio</button>
-                <button type="button" class="chip" data-filtro-riesgo="bajo" aria-pressed="false">Riesgo bajo</button>
-              </div>
-            </div>
-            <div id="afiliadas-filtro-msg" class="status" role="status" aria-live="polite"></div>
-            <div class="table-wrap">
-              <table class="data-table" id="tabla-cooperativa">
-                <caption class="sr-only">Parcelas de productores afiliados</caption>
-                <thead>
-                  <tr><th scope="col">Parcela</th><th scope="col">Productor</th><th scope="col">Estado</th><th scope="col">Riesgo</th><th scope="col">Motivo</th><th scope="col">Última actualización</th><th scope="col"><span class="sr-only">Acciones</span></th></tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <p id="cooperativa-vacio" class="empty" hidden>Aún no hay parcelas registradas de productores afiliados.</p>
-          </section>
-
-          <div class="panel-grid">
-            <section class="block" aria-labelledby="alertas-coop-titulo">
-              <h3 id="alertas-coop-titulo">Alertas de los productores</h3>
-              <div class="filters">
-                <div class="field">
-                  <label for="f-alerta-productor">Productor</label>
-                  <select id="f-alerta-productor"><option value="">Todos</option></select>
-                </div>
-                <div class="field">
-                  <label for="f-alerta-parcela">Parcela</label>
-                  <select id="f-alerta-parcela"><option value="">Todas</option></select>
-                </div>
-                <div class="field">
-                  <label for="f-alerta-riesgo">Riesgo</label>
-                  <select id="f-alerta-riesgo">
-                    <option value="">Todos</option><option value="alto">Alto</option><option value="medio">Medio</option><option value="bajo">Bajo</option>
+            <div class="block" data-hu="HU-017 · HU-018 · HU-030">
+              <div class="block-head">
+                <h3>Parcelas a mi cargo <span class="muted small" id="t-count"></span></h3>
+                <div class="field inline">
+                  <label for="orden-tecnico">Ordenar</label>
+                  <select id="orden-tecnico">
+                    <option value="nombre">Por nombre</option>
+                    <option value="riesgo">Por riesgo</option>
+                    <option value="actualizacion">Por última actualización</option>
                   </select>
                 </div>
               </div>
-              <ul class="alert-list" id="alertas-cooperativa"></ul>
-            </section>
-
-            <section class="block" aria-labelledby="prod-riesgo-titulo">
-              <h3 id="prod-riesgo-titulo">Productores en riesgo</h3>
-              <ul class="producer-list" id="productores-riesgo"></ul>
-            </section>
-          </div>
-
-          <section class="block" aria-labelledby="productores-titulo">
-            <h3 id="productores-titulo">Productores y parcelas</h3>
-            <form class="search" id="buscar-coop" role="search" aria-label="Buscar productor o parcela en la cooperativa">
-              <label for="buscar-coop-input" class="sr-only">Buscar productor o parcela</label>
-              <input type="search" id="buscar-coop-input" placeholder="Buscar productor o parcela" autocomplete="off">
-              <button type="submit" class="btn btn-secondary">Buscar</button>
-            </form>
-            <div id="buscar-coop-msg" class="status" role="status" aria-live="polite"></div>
-            <div id="productor-detalle" tabindex="-1"></div>
+              <form class="search" id="buscar-tecnico" role="search" aria-label="Buscar productor o parcela">
+                <label for="buscar-tecnico-input" class="sr-only">Buscar productor o parcela</label>
+                <input type="search" id="buscar-tecnico-input" placeholder="Buscar productor o parcela" autocomplete="off">
+                <button type="submit" class="btn btn-secondary">Buscar</button>
+              </form>
+              <div id="buscar-tecnico-msg" class="status" role="status" aria-live="polite"></div>
+              <div class="table-wrap">
+                <table class="data-table" id="tabla-tecnico">
+                  <caption class="sr-only">Parcelas supervisadas</caption>
+                  <thead>
+                    <tr><th scope="col"><span class="sr-only">Seleccionar para comparar</span></th><th scope="col">Parcela</th><th scope="col">Productor</th><th scope="col">Estado</th><th scope="col">Riesgo</th><th scope="col">Última actualización</th><th scope="col"><span class="sr-only">Acciones</span></th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p id="tecnico-vacio" class="empty" hidden>Aún no tienes parcelas asignadas.</p>
+              <div class="btn-row"><button type="button" class="btn btn-primary" id="t-btn-comparar">Comparar seleccionadas (0)</button></div>
+              <p class="field-error" id="t-comparar-error" role="alert"></p>
+            </div>
           </section>
+
+          <section class="screen" role="tabpanel" id="t-mapa" aria-labelledby="t-t-mapa" tabindex="-1" hidden>
+            <div class="block" data-hu="HU-026">
+              <h3>Mapa de parcelas</h3>
+              <p class="muted">Selecciona un punto para ver el resumen de la parcela. El color indica el nivel de riesgo.</p>
+              <div class="split">
+                <div id="t-mapa-cuerpo"></div>
+                <div>
+                  <div id="t-mapa-resumen" class="map-card" aria-live="polite"><p class="muted">Selecciona una parcela en el mapa.</p></div>
+                  <div id="t-mapa-sin"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" role="tabpanel" id="t-comparar" aria-labelledby="t-t-comparar" tabindex="-1" hidden>
+            <div class="block" data-hu="HU-029">
+              <h3>Comparar parcelas</h3>
+              <div id="t-comparar-cuerpo"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ================= PANEL COOPERATIVA (W-01 a W-09) ================= -->
+        <div class="tab-panel" role="tabpanel" id="panel-cooperativa" aria-labelledby="tab-cooperativa" tabindex="0" hidden>
+          <p class="panel-user">Vista de <strong>Ana Torres</strong>, coordinadora de la <strong>Cooperativa Valle Verde</strong> (pantallas web W-01 a W-09).</p>
+          <div class="coop-layout">
+            <div class="subnav subnav-side" role="tablist" aria-label="Secciones de la cooperativa" aria-orientation="vertical" id="nav-cooperativa">
+              <button type="button" role="tab" id="t-c-dashboard" aria-controls="c-dashboard" aria-selected="true">Dashboard</button>
+              <button type="button" role="tab" id="t-c-mapa" aria-controls="c-mapa" aria-selected="false" tabindex="-1">Mapa</button>
+              <button type="button" role="tab" id="t-c-parcelas" aria-controls="c-parcelas" aria-selected="false" tabindex="-1">Parcelas</button>
+              <button type="button" role="tab" id="t-c-productores" aria-controls="c-productores" aria-selected="false" tabindex="-1">Productores</button>
+              <button type="button" role="tab" id="t-c-alertas" aria-controls="c-alertas" aria-selected="false" tabindex="-1">Alertas</button>
+              <button type="button" role="tab" id="t-c-reportes" aria-controls="c-reportes" aria-selected="false" tabindex="-1">Reportes</button>
+            </div>
+            <div class="coop-main">
+              <!-- W-01 -->
+              <section class="screen" role="tabpanel" id="c-dashboard" aria-labelledby="t-c-dashboard" tabindex="-1">
+                <h3 class="screen-title">Dashboard general</h3>
+                <div id="c-dashboard-cuerpo"></div>
+              </section>
+              <!-- W-02 -->
+              <section class="screen" role="tabpanel" id="c-mapa" aria-labelledby="t-c-mapa" tabindex="-1" hidden>
+                <h3 class="screen-title">Mapa de parcelas</h3>
+                <div class="block" data-hu="HU-038">
+                  <div class="block-head">
+                    <div class="chip-row" role="group" aria-label="Filtrar mapa por riesgo">
+                      <button type="button" class="chip" data-c-mapa-riesgo="todos" aria-pressed="true">Todas</button>
+                      <button type="button" class="chip" data-c-mapa-riesgo="alto" aria-pressed="false">Riesgo alto</button>
+                      <button type="button" class="chip" data-c-mapa-riesgo="medio" aria-pressed="false">Riesgo medio</button>
+                      <button type="button" class="chip" data-c-mapa-riesgo="bajo" aria-pressed="false">Riesgo bajo</button>
+                    </div>
+                    <div class="filters-inline">
+                      <div class="field inline"><label for="c-mapa-zona">Zona</label><select id="c-mapa-zona"></select></div>
+                      <div class="field inline"><label for="c-mapa-tipo">Tipo de problema</label><select id="c-mapa-tipo"></select></div>
+                    </div>
+                  </div>
+                  <div id="c-mapa-msg" class="status" role="status" aria-live="polite"></div>
+                  <div class="split">
+                    <div id="c-mapa-cuerpo"></div>
+                    <div>
+                      <div class="map-card" id="c-mapa-zonas"></div>
+                      <div class="map-card" id="c-mapa-resumen" aria-live="polite"><p class="muted">Selecciona un punto para ver el resumen de la parcela.</p></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <!-- W-03 -->
+              <section class="screen" role="tabpanel" id="c-parcelas" aria-labelledby="t-c-parcelas" tabindex="-1" hidden>
+                <h3 class="screen-title">Parcelas de productores afiliados</h3>
+                <div class="block" data-hu="HU-033 · HU-034 · HU-037 · HU-042">
+                  <div class="toolbar">
+                    <form class="search" id="c-buscar-parcela" role="search" aria-label="Buscar parcela o productor">
+                      <label for="c-buscar-parcela-input" class="sr-only">Buscar parcela o productor</label>
+                      <input type="search" id="c-buscar-parcela-input" placeholder="Buscar parcela o productor" autocomplete="off">
+                      <button type="submit" class="btn btn-secondary">Buscar</button>
+                    </form>
+                    <div class="field inline"><label for="c-filtro-riesgo">Riesgo</label>
+                      <select id="c-filtro-riesgo"><option value="">Todos</option><option value="alto">Riesgo alto</option><option value="medio">Riesgo medio</option><option value="bajo">Riesgo bajo</option></select></div>
+                    <div class="field inline"><label for="c-filtro-zona">Zona</label><select id="c-filtro-zona"></select></div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="c-ordenar-riesgo" aria-pressed="false">Ordenar por riesgo</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="c-btn-comparar">Comparar (0)</button>
+                  </div>
+                  <div id="c-parcelas-msg" class="status" role="status" aria-live="polite"></div>
+                  <p class="field-error" id="c-comparar-error" role="alert"></p>
+                  <div class="table-wrap">
+                    <table class="data-table" id="tabla-cooperativa">
+                      <caption class="sr-only">Parcelas de productores afiliados</caption>
+                      <thead>
+                        <tr><th scope="col"><span class="sr-only">Seleccionar para comparar</span></th><th scope="col">Parcela</th><th scope="col">Productor</th><th scope="col">Zona</th><th scope="col">Estado</th><th scope="col">Riesgo</th><th scope="col">Motivo</th><th scope="col">Humedad</th><th scope="col">Temp.</th><th scope="col">Alertas</th><th scope="col">Última actualización</th><th scope="col"><span class="sr-only">Acciones</span></th></tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <p id="cooperativa-vacio" class="empty" hidden>Aún no hay parcelas registradas de productores afiliados.</p>
+                </div>
+                <div class="block" id="c-comparar" hidden data-hu="HU-047">
+                  <div class="block-head"><h3 tabindex="-1" id="c-comparar-titulo">Comparar nivel de riesgo</h3><button type="button" class="btn btn-ghost btn-sm" id="c-comparar-cerrar">Cerrar comparación</button></div>
+                  <div id="c-comparar-cuerpo"></div>
+                </div>
+              </section>
+              <!-- W-06 -->
+              <section class="screen" role="tabpanel" id="c-productores" aria-labelledby="t-c-productores" tabindex="-1" hidden>
+                <h3 class="screen-title">Productores afiliados</h3>
+                <div class="split split-wide">
+                  <div class="block" data-hu="HU-036 · HU-044">
+                    <div class="toolbar">
+                      <form class="search" id="buscar-coop" role="search" aria-label="Buscar productor o parcela en la cooperativa">
+                        <label for="buscar-coop-input" class="sr-only">Buscar productor o parcela</label>
+                        <input type="search" id="buscar-coop-input" placeholder="Buscar productor o parcela" autocomplete="off">
+                        <button type="submit" class="btn btn-secondary">Buscar</button>
+                      </form>
+                      <div class="chip-row" role="group" aria-label="Filtrar productores">
+                        <button type="button" class="chip" data-c-prod="todos" aria-pressed="true">Todos</button>
+                        <button type="button" class="chip" data-c-prod="riesgo" aria-pressed="false">Con parcelas en riesgo</button>
+                      </div>
+                    </div>
+                    <div id="buscar-coop-msg" class="status" role="status" aria-live="polite"></div>
+                    <div id="c-productores-tabla"></div>
+                  </div>
+                  <div class="block" id="productor-detalle" tabindex="-1" data-hu="HU-036 · HU-044"><p class="muted">Selecciona un productor para ver sus parcelas, alertas e historial en una sola vista.</p></div>
+                </div>
+              </section>
+              <!-- W-07 -->
+              <section class="screen" role="tabpanel" id="c-alertas" aria-labelledby="t-c-alertas" tabindex="-1" hidden>
+                <h3 class="screen-title">Alertas de productores</h3>
+                <div class="split split-wide">
+                  <div class="block" data-hu="HU-035 · HU-040 · HU-041">
+                    <div class="toolbar">
+                      <div class="chip-row" role="group" aria-label="Estado de las alertas">
+                        <button type="button" class="chip" data-c-al="activas" aria-pressed="true">Activas</button>
+                        <button type="button" class="chip" data-c-al="alto" aria-pressed="false">Riesgo alto</button>
+                        <button type="button" class="chip" data-c-al="revisadas" aria-pressed="false">Revisadas</button>
+                      </div>
+                      <label class="switch"><input type="checkbox" id="c-aviso-alto" checked> Avisarme por riesgo alto</label>
+                    </div>
+                    <div class="filters">
+                      <div class="field"><label for="f-alerta-productor">Productor</label><select id="f-alerta-productor"></select></div>
+                      <div class="field"><label for="f-alerta-parcela">Parcela</label><select id="f-alerta-parcela"></select></div>
+                      <div class="field"><label for="f-alerta-riesgo">Riesgo</label><select id="f-alerta-riesgo"><option value="">Todos</option><option value="alto">Alto</option><option value="medio">Medio</option><option value="bajo">Bajo</option></select></div>
+                      <div class="field"><label for="f-alerta-origen">Origen</label><select id="f-alerta-origen"><option value="">Todos</option><option>Foto</option><option>Sensor</option><option>Inspección</option></select></div>
+                    </div>
+                    <div id="c-alertas-tabla"></div>
+                  </div>
+                  <div class="block" data-hu="HU-040">
+                    <h4>Evolución de alertas (30 días)</h4>
+                    <div id="c-alertas-grafico"></div>
+                    <div id="c-evolucion" tabindex="-1"></div>
+                  </div>
+                </div>
+              </section>
+              <!-- W-08 -->
+              <section class="screen" role="tabpanel" id="c-reportes" aria-labelledby="t-c-reportes" tabindex="-1" hidden>
+                <h3 class="screen-title">Generar reporte</h3>
+                <div class="split split-wide">
+                  <div class="block" data-hu="HU-046">
+                    <h4>Vista previa del reporte</h4>
+                    <div id="rep-preview" class="report-preview" tabindex="-1"><p class="muted">Configura el reporte y presiona “Generar reporte”.</p></div>
+                  </div>
+                  <form class="block form" id="form-reporte" novalidate data-hu="HU-046">
+                    <h4>Configurar</h4>
+                    <fieldset class="field">
+                      <legend>Período *</legend>
+                      <div class="field-row">
+                        <div class="field"><label for="rep-desde">Desde</label><input type="date" id="rep-desde"></div>
+                        <div class="field"><label for="rep-hasta">Hasta</label><input type="date" id="rep-hasta"></div>
+                      </div>
+                    </fieldset>
+                    <div class="field"><label for="rep-zona">Zona</label><select id="rep-zona"></select></div>
+                    <div class="field"><label for="rep-productor">Productor</label><select id="rep-productor"></select></div>
+                    <fieldset class="field">
+                      <legend>Contenido</legend>
+                      <label class="check-line"><input type="checkbox" name="rep-cont" value="estado" checked> Estado de las parcelas</label>
+                      <label class="check-line"><input type="checkbox" name="rep-cont" value="alertas" checked> Alertas y su evolución</label>
+                      <label class="check-line"><input type="checkbox" name="rep-cont" value="intervenciones" checked> Intervenciones realizadas</label>
+                      <label class="check-line"><input type="checkbox" name="rep-cont" value="ambiente"> Condiciones ambientales</label>
+                    </fieldset>
+                    <fieldset class="field">
+                      <legend>Formato</legend>
+                      <div class="segmented">
+                        <label><input type="radio" name="rep-formato" value="pdf" checked> PDF</label>
+                        <label><input type="radio" name="rep-formato" value="excel"> Excel (CSV)</label>
+                      </div>
+                    </fieldset>
+                    <p class="field-error" id="rep-error" role="alert"></p>
+                    <button type="submit" class="btn btn-primary">Generar reporte</button>
+                    <div class="status" id="rep-ok" role="status" aria-live="polite"></div>
+                  </form>
+                </div>
+              </section>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CONTACTO -->
-    <section class="section" id="contacto" aria-labelledby="contacto-titulo">
+    <section class="section section-alt" id="contacto" aria-labelledby="contacto-titulo">
       <div class="container contact-grid">
         <div>
           <h2 id="contacto-titulo">Lleva CaféSync a tu cooperativa</h2>
-          <p class="section-intro">Estamos buscando cooperativas para un piloto con sensores en fincas de productores afiliados. Déjanos tus datos y te contactamos.</p>
+          <p class="section-intro">Buscamos cooperativas para un piloto con sensores en fincas de productores afiliados. Déjanos tus datos y te contactamos.</p>
         </div>
         <form id="form-contacto" class="form card" novalidate>
           <div class="field">
@@ -356,11 +621,11 @@
     </div>
   </footer>
 
-  <!-- Ficha de parcela -->
+  <!-- Diálogo reutilizable: ficha de parcela, detalle de alerta y actualización -->
   <dialog id="ficha" aria-labelledby="ficha-titulo">
     <div class="dialog-head">
-      <h2 id="ficha-titulo">Ficha de parcela</h2>
-      <button type="button" class="icon-btn" id="ficha-cerrar" aria-label="Cerrar ficha">&times;</button>
+      <h2 id="ficha-titulo" tabindex="-1">Ficha de parcela</h2>
+      <button type="button" class="icon-btn" id="ficha-cerrar" aria-label="Cerrar">&times;</button>
     </div>
     <div id="ficha-cuerpo" class="dialog-body"></div>
   </dialog>
@@ -369,6 +634,10 @@
 
   <script src="js/data.js"></script>
   <script src="js/diagnostico.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/agricultor.js"></script>
+  <script src="js/tecnico.js"></script>
+  <script src="js/cooperativa.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
