@@ -84,6 +84,7 @@ a { color: var(--verde-osc); }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .875rem; font-weight: 600; color: var(--verde-osc); }
 .lead { font-size: 1.125rem; color: var(--texto); max-width: 36rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(31,77,36,.22); }
 
 /* Secciones */
 .section { padding: 3.5rem 0; }
